@@ -1,0 +1,32 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build pull request
+        if: github.event_name == 'pull_request'
+        run: npm run build
+      - name: Build with repository configuration
+        if: github.event_name != 'pull_request'
+        env:
+          VITE_QRL_RPC_URL: ${{ secrets.VITE_QRL_RPC_URL || vars.VITE_QRL_RPC_URL }}
+          VITE_QRL_CHAIN_ID: ${{ secrets.VITE_QRL_CHAIN_ID || vars.VITE_QRL_CHAIN_ID }}
+          VITE_QRL_EXPLORER_URL: ${{ secrets.VITE_QRL_EXPLORER_URL || vars.VITE_QRL_EXPLORER_URL }}
+        run: npm run build

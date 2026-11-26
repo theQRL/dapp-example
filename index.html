@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="qrl-dawn">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <title>QRL Testnet Workbench</title>
+  </head>
+  <body>
+    <header class="masthead">
+      <a href="/" class="brand"><img src="/qrl-logo.svg" alt="QRL" width="96" height="32"><span>Workbench</span></a>
+      <output id="network-pill" class="badge badge-outline network-badge">RPC unchecked</output>
+    </header>
+    <main>
+      <section class="intro">
+        <h1>QRL Testnet <span>Workbench</span></h1>
+        <p>Check your RPC, connect a wallet, and review a testnet transfer.</p>
+      </section>
+      <div class="grid">
+        <section class="panel card">
+          <h2>Network</h2>
+          <form id="settings">
+            <label for="endpoint">Execution RPC</label>
+            <input class="input" id="endpoint" type="url" required spellcheck="false">
+            <label for="chain">Expected chain ID</label>
+            <input class="input" id="chain" required spellcheck="false">
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">Save settings</button>
+              <button id="probe" type="button" class="btn btn-outline">Check RPC</button>
+            </div>
+          </form>
+          <dl class="metrics">
+            <div><dt>Chain ID</dt><dd id="rpc-chain">—</dd></div>
+            <div><dt>Latest block</dt><dd id="latest-block">—</dd></div>
+          </dl>
+          <p id="network-status" class="feedback" aria-live="polite"></p>
+        </section>
+        <section class="panel card">
+          <h2>Wallet</h2>
+          <label for="wallet">Injected wallet</label>
+          <select class="select" id="wallet"><option value="">Waiting for wallet discovery</option></select>
+          <div class="actions">
+            <button class="btn btn-primary" id="connect" disabled>Connect wallet</button>
+            <button id="refresh" class="btn btn-outline" disabled>Refresh account</button>
+          </div>
+          <dl class="metrics stacked">
+            <div><dt>Account</dt><dd id="account">—</dd></div>
+            <div><dt>Balance</dt><dd id="balance">—</dd></div>
+          </dl>
+          <p id="wallet-status" class="feedback" aria-live="polite">Enable a QRL extension in this browser profile.</p>
+        </section>
+        <section class="panel card transfer">
+          <h2>Transfer</h2>
+          <form id="transfer">
+            <div class="transfer-fields">
+              <div><label for="recipient">Recipient</label>
+                <input class="input" id="recipient" required spellcheck="false" placeholder="Q followed by 128 hex characters"></div>
+              <div><label for="amount">Amount in QRL</label>
+                <input class="input" id="amount" required inputmode="decimal" placeholder="0.001"></div>
+            </div>
+            <div class="actions"><button class="btn btn-primary" id="review" type="submit" disabled>Review transfer</button></div>
+          </form>
+          <p id="transfer-status" class="feedback" aria-live="polite"></p>
+        </section>
+        <section class="panel card transfer" aria-labelledby="tokens-heading">
+          <h2 id="tokens-heading">QRC-20 tokens</h2>
+          <details class="deployment">
+            <summary>Deploy a test token</summary>
+            <p>Deploy Workbench Test Token (WBT) with zero initial supply. The deploying account can mint tokens.</p>
+            <div class="actions"><button class="btn btn-primary" type="button" id="deploy-token" disabled>Review deployment</button></div>
+          </details>
+          <form id="token-load">
+            <label for="token-address">Token contract address</label>
+            <input class="input" id="token-address" list="saved-tokens" spellcheck="false" required placeholder="Q followed by 128 hex characters">
+            <datalist id="saved-tokens"></datalist>
+            <div class="actions"><button class="btn btn-primary" type="submit">Load token</button></div>
+          </form>
+          <div id="token-details" hidden>
+            <dl class="metrics">
+              <div><dt>Token</dt><dd id="token-name"></dd></div>
+              <div><dt>Decimals</dt><dd id="token-decimals"></dd></div>
+            </dl>
+            <form id="token-balance-form">
+              <label for="token-holder">Balance address</label>
+              <input class="input" id="token-holder" spellcheck="false" placeholder="Leave blank to use the connected account">
+              <div class="actions"><button class="btn btn-outline" type="submit">Check token balance</button></div>
+            </form>
+            <dl class="metrics stacked"><div><dt>Token balance</dt><dd id="token-balance">—</dd></div></dl>
+            <form id="token-action">
+              <div class="token-fields">
+                <div><label for="token-method">Action</label>
+                  <select class="select" id="token-method">
+                    <option value="transfer">Transfer</option>
+                    <option value="mint">Mint</option>
+                  </select>
+                </div>
+                <div><label for="token-recipient">Token recipient</label>
+                  <input class="input" id="token-recipient" required spellcheck="false" placeholder="Q address"></div>
+                <div><label for="token-amount">Token amount</label>
+                  <input class="input" id="token-amount" required inputmode="decimal" placeholder="1"></div>
+              </div>
+              <p id="mint-help" class="feedback" hidden>Mint calls require a compatible contract and an account with permission to mint.</p>
+              <div class="actions"><button class="btn btn-primary" id="token-review" disabled type="submit">Review token action</button></div>
+            </form>
+          </div>
+          <p id="token-status" class="feedback" aria-live="polite"></p>
+        </section>
+      </div>
+      <div id="transaction-result" hidden>
+        <a id="transaction-link" target="_blank" rel="noreferrer">View on ShorScan</a>
+        <code id="transaction-hash"></code>
+        <div class="actions"><button id="check-receipt" class="btn btn-outline" type="button">Check receipt</button></div>
+      </div>
+      <p id="submission-status" class="feedback" aria-live="polite"></p>
+    </main>
+    <dialog id="review-dialog" aria-labelledby="review-heading">
+      <div class="review-panel">
+        <h2 id="review-heading">Review transaction</h2>
+        <dl class="metrics stacked" id="review-data"></dl>
+        <div class="actions">
+          <button class="btn btn-primary" id="submit-transfer" type="button">Request wallet approval</button>
+          <form method="dialog"><button class="btn btn-outline">Cancel</button></form>
+        </div>
+      </div>
+    </dialog>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

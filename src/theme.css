@@ -1,0 +1,37 @@
+/* Quantum Dawn tokens and type from jplomas/qrl-vue-vite-tailwind-daisyui. */
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("/fonts/source-sans-3.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+
+/* --- Quantum Dawn (dark, default) --- */
+@plugin "daisyui/theme" {
+  name: "qrl-dawn";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #0a1720;
+  --color-base-200: #0e1f2b;
+  --color-base-300: #14293a;
+  --color-base-content: #e6eef5;
+  --color-primary: #ffa729;
+  --color-primary-content: #0a1720;
+  --color-secondary: #3fa9ff;
+  --color-secondary-content: #04223c;
+  --color-accent: #8b76ff;
+  --color-accent-content: #120a2e;
+  --color-neutral: #14293a;
+  --color-neutral-content: #e6eef5;
+  --color-info: #25c8d8;
+  --color-info-content: #042227;
+  --color-success: #4fb477;
+  --color-success-content: #04140b;
+  --color-warning: #ffa729;
+  --color-warning-content: #0a1720;
+  --color-error: #e85c41;
+  --color-error-content: #1a0500;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.875rem;
+  --border: 1px;
+}
+
