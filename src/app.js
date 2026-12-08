@@ -17,6 +17,7 @@ try {
 } catch (error) {
   defaultsError = `Invalid network environment configuration. ${error.message}`;
 }
+byId("status-banner").hidden = Boolean(defaults.endpoint && defaults.chainId);
 function readSettings() {
   try {
     const settings = JSON.parse(localStorage.getItem(storageKey));
@@ -419,7 +420,7 @@ byId("submit-transfer").addEventListener("click", () => {
     }
     status("submission-status", "Waiting for wallet approval.");
     const hash = await providerRequest("qrl_sendTransaction", [draft.transfer]);
-    if (typeof hash !== "string" || !/^0x[0-9a-f]{64}$/i.test(hash)) {
+    if (typeof hash !== "string" || !/^0x[0-9a-f]{128}$/i.test(hash)) {
       throw new Error("The wallet did not return a transaction hash. Check its activity before retrying.");
     }
     submitted = { hash, settings: draft.settings, deployment: draft.deployment };

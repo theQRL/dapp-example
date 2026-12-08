@@ -10,15 +10,15 @@
     "compile:token": "node scripts/compile-token.mjs"
   },
   "dependencies": {
-    "@noble/hashes": "^1.8.0",
-    "@theqrl/web3-qrl-abi": "^3.0.0"
+    "@noble/hashes": "1.8.0",
+    "@theqrl/web3-qrl-abi": "4.0.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
-    "@theqrl/hypc": "0.3.1",
-    "daisyui": "^5.7.43",
-    "postcss": "^8.5.33",
-    "tailwindcss": "^4.3.3",
-    "vite": "^7.3.0"
+    "@tailwindcss/postcss": "4.3.3",
+    "@theqrl/hypc": "0.4.0",
+    "daisyui": "5.7.43",
+    "postcss": "8.5.33",
+    "tailwindcss": "4.3.3",
+    "vite": "7.3.8"
   }
 }
