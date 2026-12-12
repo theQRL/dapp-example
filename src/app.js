@@ -338,6 +338,16 @@ byId("deploy-token").addEventListener("click", () => perform("token-status", asy
   );
 }));
 
+byId("token-source-panel").addEventListener("toggle", async ({ target }) => {
+  const code = byId("token-source");
+  if (!target.open || code.hasChildNodes()) return;
+  const [{ default: source }, { highlight }] = await Promise.all([
+    import("../contracts/WorkbenchToken.hyp?raw"),
+    import("./highlight.js"),
+  ]);
+  code.replaceChildren(...highlight(source.trimEnd()));
+});
+
 byId("token-action").addEventListener("submit", (event) => {
   event.preventDefault();
   perform("token-status", async () => {

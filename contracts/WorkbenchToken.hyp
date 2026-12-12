@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma hyperion >=0.0;
+pragma hyperion ^0.4.0;
 
 contract WorkbenchToken {
     string public constant name = "Workbench Test Token";
@@ -20,7 +20,7 @@ contract WorkbenchToken {
 
     function mint(address to, uint256 amount) external returns (bool) {
         require(msg.sender == minter, "Caller is not the minter");
-        require(to != address(0), "Invalid recipient");
+        require(to != address(0) && to != address(this), "Invalid recipient");
         totalSupply += amount;
         balanceOf[to] += amount;
         emit Transfer(address(0), to, amount);
@@ -51,6 +51,7 @@ contract WorkbenchToken {
 
     function _transfer(address from, address to, uint256 amount) private {
         require(from != address(0) && to != address(0), "Invalid account");
+        require(to != address(this), "Invalid recipient");
         uint256 balance = balanceOf[from];
         require(balance >= amount, "Insufficient balance");
         balanceOf[from] = balance - amount;

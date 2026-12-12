@@ -132,3 +132,21 @@ dialog::backdrop { background: #02070bcc; }
 }
 .deployment summary { cursor: pointer; font-weight: 600; }
 .deployment p { margin-top: 8px; color: var(--muted); }
+
+.source {
+  margin-top: 12px;
+  padding: 14px 16px;
+  max-height: 32rem;
+  overflow: auto;
+  background: var(--color-base-100);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-field);
+  font: .8125rem/1.6 var(--mono);
+  tab-size: 4;
+}
+.tok-comment { color: color-mix(in srgb, var(--color-base-content) 50%, transparent); font-style: italic; }
+.tok-keyword { color: var(--color-primary); }
+.tok-type { color: var(--color-secondary); }
+.tok-function { color: var(--color-accent); }
+.tok-string { color: var(--color-success); }
+.tok-number { color: var(--color-info); }

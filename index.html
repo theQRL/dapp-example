@@ -71,6 +71,11 @@
             <p>Deploy Workbench Test Token (WBT) with zero initial supply. The deploying account can mint tokens.</p>
             <div class="actions"><button class="btn btn-primary" type="button" id="deploy-token" disabled>Review deployment</button></div>
           </details>
+          <details class="deployment" id="token-source-panel">
+            <summary>View the contract source</summary>
+            <p>WBT is written in Hyperion, the QRL smart contract language. This is the source the deployment compiles from.</p>
+            <pre class="source" tabindex="0" aria-label="WorkbenchToken.hyp source"><code id="token-source"></code></pre>
+          </details>
           <form id="token-load">
             <label for="token-address">Token contract address</label>
             <input class="input" id="token-address" list="saved-tokens" spellcheck="false" required placeholder="Q followed by 128 hex characters">

@@ -42,4 +42,15 @@ Connect a wallet, pick **Transfer** or **Mint**, then review the recipient, amou
 3. If the transaction is pending, click **Check receipt** after it has been included. A successful receipt loads and saves the new WBT contract address in the token panel.
 4. Choose **Mint** and mint WBT to the connected account. After confirmation, choose **Transfer** to send some WBT to another testnet address. Use **Check token balance** with either address to verify the change.
 
-The contract source is [contracts/WorkbenchToken.hyp](contracts/WorkbenchToken.hyp). Run `npm run compile:token` to regenerate the bundled ABI and creation bytecode with the pinned Hyperion compiler. This contract is a test fixture.
+The contract source is [contracts/WorkbenchToken.hyp](contracts/WorkbenchToken.hyp). Expand **View the contract source** in the token panel to read it in the app with syntax highlighting. Run `npm run compile:token` to regenerate the bundled ABI and creation bytecode with the pinned Hyperion compiler. The source accepts Hyperion 0.4.x only, so update its `pragma` when you change the `@theqrl/hypc` version.
+
+### Known limitations of the test token
+
+This contract is a test fixture, kept small so it is easy to read. Do not use it to hold real value. A security review found no way to take or move another holder's tokens, and left these points as they are:
+
+- **Unlimited minting by one fixed account.** The minter can create any amount of WBT. There is no supply cap, and the minter cannot be changed or removed. Anyone who obtains the minter's key can inflate the supply. If the key is lost, no more WBT can be minted.
+- **The deployer is the minter.** The contract makes whichever address deploys it the minter. If another contract deploys it, that contract becomes the permanent minter.
+- **Zero-value transfers are allowed.** Anyone can call `transferFrom(holder, recipient, 0)` and the contract emits a `Transfer` event naming that holder as the sender. No tokens move. Wallets and explorers that list transfers should hide or flag zero-value entries, because this is how address-poisoning scams plant lookalike addresses in a history.
+- **Changing an allowance can be front-run.** If a holder changes a non-zero allowance to another non-zero value, the spender can spend the old allowance first and then the new one. Set the allowance to zero and wait for confirmation before setting a new value. The app does not call `approve`.
+
+The contract rejects transfers and mints to its own address, so tokens cannot be stranded there.
