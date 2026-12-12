@@ -17,7 +17,6 @@ try {
 } catch (error) {
   defaultsError = `Invalid network environment configuration. ${error.message}`;
 }
-byId("status-banner").hidden = Boolean(defaults.endpoint && defaults.chainId);
 function readSettings() {
   try {
     const settings = JSON.parse(localStorage.getItem(storageKey));
