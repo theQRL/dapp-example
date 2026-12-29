@@ -14,6 +14,7 @@ export function resolveNetworkDefaults({ endpoint, expectedChain, explorer }) {
   return {
     endpoint: rpcEndpoint(endpoint || RC1_RPC_URL),
     chainId: selectedChain,
+    // Use the RC1 explorer only for the RC1 chain unless one is supplied.
     explorer: explorer ? rpcEndpoint(explorer)
       : selectedChain === RC1_CHAIN_ID ? rpcEndpoint(RC1_EXPLORER_URL) : "",
   };
