@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host localhost --port 5173 --strictPort",
     "build": "vite build",
+    "test": "node --test",
     "preview": "vite preview --host localhost --port 5173 --strictPort",
     "compile:token": "node scripts/compile-token.mjs"
   },

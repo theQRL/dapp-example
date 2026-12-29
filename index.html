@@ -50,6 +50,19 @@
           </dl>
           <p id="wallet-status" class="feedback" aria-live="polite">Enable a QRL extension in this browser profile.</p>
         </section>
+        <section class="panel card transfer" aria-labelledby="methods-heading">
+          <h2 id="methods-heading">Wallet methods</h2>
+          <p>Read QRL v2.0 state through the selected wallet on its active network.</p>
+          <div id="wallet-methods" class="actions"></div>
+          <div class="actions">
+            <button id="switch-chain" class="btn btn-outline" type="button" disabled>Switch wallet to configured chain</button>
+            <button id="request-permission" class="btn btn-outline" type="button" disabled>Request account permission</button>
+            <button id="sign-message" class="btn btn-outline" type="button" disabled>Sign example message</button>
+            <button id="disconnect" class="btn btn-outline" type="button" disabled>Disconnect wallet</button>
+          </div>
+          <pre id="method-result" class="source" aria-live="polite"></pre>
+          <p id="method-status" class="feedback" aria-live="polite"></p>
+        </section>
         <section class="panel card transfer">
           <h2>Transfer</h2>
           <form id="transfer">
@@ -59,6 +72,7 @@
               <div><label for="amount">Amount in QRL</label>
                 <input class="input" id="amount" required inputmode="decimal" placeholder="0.001"></div>
             </div>
+            <div class="actions"><button class="btn btn-outline" id="use-my-address" type="button" disabled>Use my address</button></div>
             <div class="actions"><button class="btn btn-primary" id="review" type="submit" disabled>Review transfer</button></div>
           </form>
           <p id="transfer-status" class="feedback" aria-live="polite"></p>
@@ -113,7 +127,7 @@
         </section>
       </div>
       <div id="transaction-result" hidden>
-        <a id="transaction-link" target="_blank" rel="noreferrer">View on ShorScan</a>
+        <a id="transaction-link" target="_blank" rel="noreferrer">View on QRL Explorer</a>
         <code id="transaction-hash"></code>
         <div class="actions"><button id="check-receipt" class="btn btn-outline" type="button">Check receipt</button></div>
       </div>

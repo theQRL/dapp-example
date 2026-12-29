@@ -117,6 +117,8 @@ dialog::backdrop { background: #02070bcc; }
   font: .8125rem/1.6 var(--mono);
   tab-size: 4;
 }
+#method-result { white-space: pre-wrap; overflow-wrap: anywhere; }
+#method-result:empty { display: none; }
 .tok-comment { color: color-mix(in srgb, var(--color-base-content) 50%, transparent); font-style: italic; }
 .tok-keyword { color: var(--color-primary); }
 .tok-type { color: var(--color-secondary); }

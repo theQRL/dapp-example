@@ -1,5 +1,6 @@
 import "./style.css";
 import { readNetworkDefaults } from "./config.js";
+import { accountPermission, chainSwitch, readMethods, readRequest, signMessage } from "./wallet.js";
 import {
   canonicalAddress, chainId, formatQrl, parseQrl, parseQuantity, quantity, rpc, rpcEndpoint,
 } from "./qrl.js";
@@ -47,6 +48,7 @@ function updateControls() {
   byId("connect").disabled = busy || !active;
   byId("refresh").disabled = busy || !active;
   byId("review").disabled = busy || !account;
+  byId("use-my-address").disabled = busy || !account;
   byId("submit-transfer").disabled = busy;
   byId("deploy-token").disabled = busy || !account;
   byId("check-receipt").disabled = busy || !submitted;
@@ -57,6 +59,13 @@ function updateControls() {
     }
   }
   byId("wallet").disabled = busy;
+  for (const button of byId("wallet-methods").querySelectorAll("button")) {
+    button.disabled = busy || !active || (button.dataset.needsAccount === "true" && !account);
+  }
+  byId("switch-chain").disabled = busy || !active;
+  byId("request-permission").disabled = busy || !active;
+  byId("sign-message").disabled = busy || !account;
+  byId("disconnect").disabled = busy || !account;
   for (const field of byId("settings").elements) field.disabled = busy;
 }
 
@@ -134,6 +143,24 @@ function providerRequest(method, params = []) {
   return active.request({ method, params });
 }
 
+function formatResult(result) {
+  return JSON.stringify(result ?? null, null, 2);
+}
+
+for (const method of readMethods) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn btn-outline";
+  button.textContent = method;
+  button.dataset.needsAccount = String(method === "qrl_getBalance" || method === "qrl_getTransactionCount");
+  button.addEventListener("click", () => perform("method-status", async () => {
+    const request = readRequest(method, account);
+    const result = await providerRequest(request.method, request.params);
+    byId("method-result").textContent = `${method}: ${formatResult(result)}`;
+  }));
+  byId("wallet-methods").append(button);
+}
+
 async function walletChain() {
   if (!settings.chainId) throw new Error("Configure the network before connecting a wallet.");
   const observed = chainId(await providerRequest("qrl_chainId"));
@@ -161,6 +188,7 @@ function chooseWallet(uuid) {
   active = providers.get(uuid)?.provider;
   const selected = active;
   setAccount([]);
+  byId("method-result").textContent = "";
   status("wallet-status", selected ? "Connect to request an account." : "Choose an injected wallet.");
   if (!selected) return;
   const onAccounts = (results) => {
@@ -218,6 +246,31 @@ byId("probe").addEventListener("click", () => perform("network-status", async ()
 }));
 byId("connect").addEventListener("click", () => perform("wallet-status", () => refreshAccount("qrl_requestAccounts")));
 byId("refresh").addEventListener("click", () => perform("wallet-status", () => refreshAccount("qrl_accounts")));
+byId("switch-chain").addEventListener("click", () => perform("method-status", async () => {
+  await providerRequest("wallet_switchQRLChain", chainSwitch(settings.chainId));
+  await refreshAccount("qrl_accounts");
+  status("method-status", `Wallet switched to ${settings.chainId}.`);
+}));
+byId("request-permission").addEventListener("click", () => perform("method-status", async () => {
+  const result = await providerRequest("wallet_requestPermissions", accountPermission);
+  byId("method-result").textContent = `wallet_requestPermissions: ${formatResult(result)}`;
+  await refreshAccount("qrl_accounts");
+}));
+byId("sign-message").addEventListener("click", () => perform("method-status", async () => {
+  await walletChain();
+  const signer = account;
+  const result = await providerRequest("personal_sign", signMessage(signer));
+  byId("method-result").textContent = `personal_sign: ${formatResult(result)}`;
+}));
+byId("disconnect").addEventListener("click", () => perform("wallet-status", async () => {
+  await providerRequest("wallet_revokePermissions", accountPermission);
+  setAccount([]);
+  byId("method-result").textContent = "";
+  status("wallet-status", "Account permission revoked for this site.");
+}));
+byId("use-my-address").addEventListener("click", () => {
+  if (account) byId("recipient").value = account;
+});
 
 function renderReview(items) {
   const rows = Object.entries(items).map(([key, value]) => {
